@@ -44,7 +44,18 @@ src/
 
 Imports use the `@/` alias (`@/components/common`, `@/services`…).
 
-## Deploy
+## Deploy on Vercel
 
-Any static host (Vercel, Netlify…): set `VITE_API_URL`, run `npm run build`, publish `dist/`,
-and serve `index.html` for all routes (SPA fallback).
+1. Deploy the backend first and note its URL (e.g. `https://jwellary-website-backend.vercel.app`).
+2. Vercel → **Add New Project** → import this repo. The **Vite** preset comes from `vercel.json`.
+3. **Environment Variables**:
+
+   | Key | Value |
+   | --- | --- |
+   | `VITE_API_URL` | backend URL — no trailing slash, without `/api` |
+   | `VITE_GOOGLE_LOGIN` | `false` |
+
+4. Deploy. `vercel.json` serves `index.html` for every route, so links like `/product/…` work on refresh.
+5. Put the frontend URL in the backend's `FRONTEND_ORIGIN` and redeploy the backend.
+
+`VITE_*` values are baked in at build time — redeploy after changing them.
