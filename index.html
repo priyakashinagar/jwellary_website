@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>GAHNA — Fine Jewellery</title>
+  <meta name="description" content="GAHNA — handcrafted fine jewellery. BIS hallmarked gold, IGI certified diamonds, bridal sets, rings, earrings and more." />
+  <meta name="theme-color" content="#1a0206" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="GAHNA" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://images.unsplash.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* Splash shown until React mounts (removed in main.jsx) */
+    #splash { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; background: #1a0206 url("/velvet-bg.svg") center / cover; color: #f5ece0; transition: opacity .7s ease, visibility .7s; }
+    #splash.is-done { opacity: 0; visibility: hidden; }
+    #splash svg { width: 120px; height: 156px; }
+    #splash p { font: 500 clamp(36px, 6vw, 60px) / 1 "Cormorant Garamond", Georgia, serif; letter-spacing: .2em; margin: 28px 0 0; padding-left: .2em; text-align: center; }
+  </style>
+</head>
+<body>
+  <div id="splash" aria-hidden="true">
+    <div>
+      <svg viewBox="0 0 200 260">
+        <ellipse cx="100" cy="130" rx="90" ry="116" fill="none" stroke="currentColor" stroke-width="5" />
+        <ellipse cx="100" cy="130" rx="79" ry="105" fill="none" stroke="currentColor" stroke-width="3" />
+        <rect x="78" y="4" width="44" height="20" rx="10" fill="#2a030a" stroke="currentColor" stroke-width="5" />
+        <rect x="78" y="236" width="44" height="20" rx="10" fill="#2a030a" stroke="currentColor" stroke-width="5" />
+        <rect x="0" y="108" width="20" height="44" rx="10" fill="#2a030a" stroke="currentColor" stroke-width="5" />
+        <rect x="180" y="108" width="20" height="44" rx="10" fill="#2a030a" stroke="currentColor" stroke-width="5" />
+        <text x="100" y="166" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="108" font-weight="500" fill="currentColor">G</text>
+      </svg>
+      <p>GAHNA</p>
+    </div>
+  </div>
+  <div id="root"></div>
+  <noscript>Please enable JavaScript to shop at GAHNA.</noscript>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+</html>

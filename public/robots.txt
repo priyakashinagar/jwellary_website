@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /account
+Disallow: /checkout
+Disallow: /cart
+Disallow: /order/
+Disallow: /payment/
+Disallow: /search
+
+Sitemap: https://gahna.in/sitemap.xml
