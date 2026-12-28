@@ -33,6 +33,10 @@ export async function http(path, { method = "GET", body, query, signal } = {}) {
     if (err.name === "AbortError") throw err;
     throw new ApiError("Can't reach the server. Please check your internet connection and try again.", 0);
   }
+  // A misconfigured host can answer /api with the HTML app shell — never hand that to the UI as data
+  if (!res.headers.get("content-type")?.includes("application/json")) {
+    throw new ApiError("Our store is temporarily unavailable. Please try again in a few minutes.", res.status || 503);
+  }
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new ApiError(data.message || `Something went wrong (${res.status})`, res.status, data);
   return data;

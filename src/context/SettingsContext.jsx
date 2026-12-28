@@ -27,8 +27,8 @@ export function SettingsProvider({ children }) {
   useEffect(() => {
     // Loaded independently so one failing doesn't blank the other
     Promise.allSettled([
-      withRetry(contentService.settings).then(setSettings),
-      withRetry(() => catalogService.categories()).then(setCategories)
+      withRetry(contentService.settings).then(s => setSettings(s && typeof s === "object" && !Array.isArray(s) ? s : {})),
+      withRetry(() => catalogService.categories()).then(c => setCategories(Array.isArray(c) ? c : []))
     ]).then(results => {
       const failed = results.find(r => r.status === "rejected");
       if (failed) setError(failed.reason);

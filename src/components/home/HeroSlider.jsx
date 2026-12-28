@@ -82,6 +82,20 @@ export function HeroSlider() {
             <div className="slide__media"><div className="arch"><Skeleton h="100%" r={0} /></div></div>
           </div>
         )}
+        {!loading && !slides.length && (
+          // Fallback when banners can't be loaded (or none are active) — never an empty hero
+          <div className="slide is-active">
+            <div className="slide__copy">
+              <span className="eyebrow">Fine Jewellery</span>
+              <h1>The House of<br /><em>GAHNA</em></h1>
+              <p>Handcrafted gold, diamond and bridal jewellery — BIS hallmarked and made to be treasured.</p>
+              <div className="btn-row">
+                <Link className="btn btn--gold" to="/shop">Explore the Collection</Link>
+                <Link className="btn btn--ghost" to="/contact">Book Appointment</Link>
+              </div>
+            </div>
+          </div>
+        )}
         {slides.map((s, i) => (
           <div key={s._id} className={`slide${i === index ? " is-active" : ""}`} aria-hidden={i !== index}>
             <div className="slide__copy">
